@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Learning - Interactive</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-rwdImageMaps/1.6/jquery.rwdImageMaps.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; text-align: center; background-color: #ffffff; font-family: sans-serif; overflow-x: hidden; }
+        .instruction { background: #333; color: white; padding: 10px; font-size: 14px; position: sticky; top: 0; z-index: 1000; }
+        
+        /* حاوية الصورة */
+        .image-container { position: relative; display: inline-block; line-height: 0; margin-top: 10px; }
+        img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+        /* مربع التركيز (Highlight) */
+        #highlight-box {
+            position: absolute;
+            pointer-events: none; /* يسمح بالنقر من خلاله */
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6); /* التظليل الأسود حول المنطقة */
+            z-index: 500;
+            display: none;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            transition: opacity 0.2s;
+        }
+
+        area { cursor: pointer; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="instruction">أنقر على مكبر الصوت او الكلمة لسماع النطق</div>
+
+    <div class="image-container">
+        <div id="highlight-box"></div>
+        
+        <img src="home.png" usemap="#image-map" id="colorImage">
+
+        <map name="image-map">
+            <area onclick="speak('home', this)" coords="972,231,539,154" shape="rect">
+            <area onclick="speak('chimney', this)" coords="759,237,1107,305" shape="rect">
+            <area onclick="speak('ridge', this)" coords="1052,334,1323,392" shape="rect">
+            <area onclick="speak('attic', this)" coords="1052,403,1361,471" shape="rect">
+            <area onclick="speak('roof', this)" coords="1079,478,1327,585" shape="rect">
+            <area onclick="speak('garage', this)" coords="993,612,1223,617,1262,602,1314,608,1314,639,1313,657,1293,693,997,658,996,657,993,638,991,637" shape="poly">
+            <area onclick="speak('lamp', this)" coords="1117,732,1303,733,1341,710,1385,713,1381,798,1308,798,1277,783,1119,782" shape="poly">
+            <area onclick="speak('driveway', this)" coords="911,841,1234,841,1261,817,1303,821,1308,902,1238,907,1231,886,911,882" shape="poly">
+            <area onclick="speak('fence', this)" coords="327,874,551,878,593,852,626,856,625,939,570,941,541,924,327,924" shape="poly">
+            <area onclick="speak('claud', this)" coords="174,231,348,232,394,242,427,222,467,226,469,305,407,304,388,291,174,279" shape="poly">
+            <area onclick="speak('round window', this)" coords="176,369,200,367,233,350,432,364,433,389,454,395,450,426,274,428,228,436,172,421" shape="poly">
+            <area onclick="speak('window', this)" coords="162,442,397,445,443,451,468,427,515,436,517,501,464,506,414,485,176,475" shape="poly">
+            <area onclick="speak('stool', this)" coords="192,495,367,493,364,527,197,526,166,545,139,555,119,536,91,533,93,493,139,473" shape="poly">
+            <area onclick="speak('apron', this)" coords="363,546,182,550,172,577,339,583,365,592,394,612,437,593,445,557,437,537,387,531" shape="poly">
+            <area onclick="speak('wall', this)" coords="76,607,102,606,128,587,177,596,308,597,309,645,185,642,134,672,103,655,77,652" shape="poly">
+            <area onclick="speak('post', this)" coords="139,700,304,695,303,742,143,737,98,766,69,746,34,743,34,698,98,681" shape="poly">
+            <area onclick="speak('mailbox', this)" coords="425,1172,425,1123,137,1118,96,1082,61,1101,31,1107,27,1144,56,1147,84,1169" shape="poly">
+            <area onclick="speak('lawn mover', this)" coords="283,1187,699,1187,704,1224,287,1225,239,1252,213,1234,184,1227,182,1192,237,1176" shape="poly">
+            <area onclick="speak('wheelbarrow', this)" coords="693,1143,1101,1141,1139,1122,1179,1134,1187,1156,1187,1183,1171,1198,1131,1202,1105,1186,706,1181" shape="poly">
+            <area onclick="speak('watering can', this)" coords="1006,1209,1286,1205,1292,1245,1327,1230,1382,1244,1380,1304,1353,1324,1315,1325,1278,1307,1255,1260,1212,1258,1210,1294,1095,1293,1087,1250,1009,1250" shape="poly">
+            <area onclick="speak('pruning saw', this)" coords="715,1279,976,1275,1004,1274,1059,1265,1062,1323,1011,1317,917,1319,911,1374,790,1373,761,1328,715,1327" shape="poly">
+            <area onclick="speak('drop', this)" coords="952,1333,1122,1334,1131,1355,1151,1355,1174,1335,1219,1343,1230,1379,1215,1412,1165,1414,1151,1400,1119,1380,955,1382" shape="poly">
+            <area onclick="speak('tap', this)" coords="1126,1474,1281,1473,1311,1452,1352,1455,1355,1535,1301,1533,1263,1515,1135,1522" shape="poly">
+            <area onclick="speak('rake', this)" coords="995,1593,1201,1589,1229,1572,1267,1582,1270,1649,1221,1656,1197,1638,996,1639" shape="poly">
+            <area onclick="speak('shovel', this)" coords="889,1764,1124,1754,1139,1739,1160,1739,1185,1718,1226,1725,1234,1790,1182,1805,1145,1799,886,1809" shape="poly">
+            <area onclick="speak('hose', this)" coords="889,1578,892,1625,734,1619,726,1608,683,1610,666,1616,645,1599,619,1593,620,1553,648,1554,669,1534,719,1544,726,1579,725,1578" shape="poly">
+            <area onclick="speak('hadge shear', this)" coords="437,1363,648,1365,653,1393,701,1374,751,1383,744,1445,699,1458,675,1442,654,1438,654,1463,438,1460" shape="poly">
+            <area onclick="speak('boots', this)" coords="422,1414,418,1463,207,1463,172,1469,169,1478,101,1464,104,1420,158,1399,198,1410,213,1418" shape="poly">
+            <area onclick="speak('flower', this)" coords="776,1633,778,1673,517,1674,495,1686,475,1691,444,1671,415,1666,415,1635,452,1625,469,1610,504,1621,522,1630" shape="poly">
+            <area onclick="speak('flowerpot', this)" coords="520,1693,853,1695,856,1706,888,1704,912,1679,924,1691,963,1690,957,1754,909,1756,876,1744,836,1741,519,1735,520,1724" shape="poly">
+            <area onclick="speak('satellite dish', this)" coords="141,1762,598,1765,646,1779,668,1757,713,1764,726,1792,722,1822,710,1837,666,1837,648,1822,146,1811" shape="poly">
+            <area onclick="speak('door', this)" coords="659,568,836,568,865,548,907,552,915,595,905,636,856,627,839,613,658,611" shape="poly">
+        </map>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#colorImage').rwdImageMaps();
+            
+            document.body.addEventListener('touchstart', function() {
+                window.speechSynthesis.getVoices();
+            }, {once: true});
+        });
+
+        function speak(word, element) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = word;
+            msg.lang = 'en-US';
+            msg.rate = 0.9;
+
+            // عند انتهاء النطق، يتم إخفاء التظليل
+            msg.onend = function() {
+                document.getElementById('highlight-box').style.display = 'none';
+            };
+            
+            window.speechSynthesis.speak(msg);
+
+            // حساب موقع التظليل
+            showHighlight(element);
+        }
+
+        function showHighlight(areaElement) {
+            var img = document.getElementById('colorImage');
+            var highlight = document.getElementById('highlight-box');
+            
+            var coords = areaElement.coords.split(',');
+            var xCoords = [], yCoords = [];
+
+            // استخراج النقاط الدنيا والقصوى لتحديد حجم المربع
+            for (var i = 0; i < coords.length; i += 2) {
+                xCoords.push(parseInt(coords[i]));
+                yCoords.push(parseInt(coords[i+1]));
+            }
+
+            var minX = Math.min(...xCoords);
+            var maxX = Math.max(...xCoords);
+            var minY = Math.min(...yCoords);
+            var maxY = Math.max(...yCoords);
+
+            // الحسابات لتناسب الحجم الفعلي للصورة على الشاشة
+            var widthRatio = img.clientWidth / img.naturalWidth;
+            var heightRatio = img.clientHeight / img.naturalHeight;
+
+            highlight.style.left = (minX * widthRatio) + "px";
+            highlight.style.top = (minY * heightRatio) + "px";
+            highlight.style.width = ((maxX - minX) * widthRatio) + "px";
+            highlight.style.height = ((maxY - minY) * heightRatio) + "px";
+            
+            highlight.style.display = "block";
+        }
+    </script>
+</body>
+</html>
